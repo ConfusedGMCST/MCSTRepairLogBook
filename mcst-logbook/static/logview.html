@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle"></title>
+</head>
+<body>
+    <h1 id="id">id</h1>
+    <h1>picture place holder</h1>
+    <h2 id="model">model</h2>
+    <h2 id="part">part</h2>
+    <h2 id="cost">cost</h2>
+    <h2 id="date">date</h2>
+    <h2 id="procedure">procedure</h2>
+    <h2 id="extra-notes">extra notes</h2>
+    <h2 id="repairer">repairer</h2>
+    <!-- <script src="index.js"></script> -->
+    <!-- <script src="logview.js"></script> -->
+    <script>
+	const idText = document.getElementById("id")
+	const model = document.getElementById("model")
+	const part = document.getElementById("part")
+	const cost = document.getElementById("cost")
+	const rdate = document.getElementById("date")
+	const procedure = document.getElementById("procedure")
+	const repairer = document.getElementById("repairer")
+	const extra = document.getElementById("extra-notes")
+
+	const currentID = sessionStorage.getItem('currentID')
+
+	    fetch(`/api/log?id=${currentID}`)
+    	.then(response => response.json())
+    	.then(jsonData => { 
+        	idText.textContent = "id: " + jsonData[0].repair_id
+        	model.textContent = "device model: " + jsonData[0].device_model
+        	part.textContent = "damaged part(s): " + jsonData[0].part
+        	cost.textContent = "repair cost: $" + jsonData[0].repair_price
+        	rdate.textContent = "date of repair finish: " + jsonData[0].repair_finish_date
+        	procedure.textContent = "repair procedure: " + jsonData[0].repair_procedure
+        	extra.textContent = "additional notes: " + jsonData[0].repair_notes
+		repairer.textContent = "repairer: " + jsonData[0].repair_tech
+		console.log(jsonData);
+    	})
+    	.catch(err => console.error('Error loading file:', err))
+    </script>
+</body>
+</html>
